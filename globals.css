@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-display), var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-display: var(--font-display), 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-electric: var(--electric);
+  --color-violet: var(--violet);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.13 0.02 265);
+  --foreground: oklch(0.97 0.01 260);
+
+  --card: oklch(0.18 0.025 265);
+  --card-foreground: oklch(0.97 0.01 260);
+  --popover: oklch(0.16 0.025 265);
+  --popover-foreground: oklch(0.97 0.01 260);
+
+  --primary: oklch(0.7 0.18 250);
+  --primary-foreground: oklch(0.12 0.02 265);
+
+  --secondary: oklch(0.24 0.03 265);
+  --secondary-foreground: oklch(0.97 0.01 260);
+
+  --muted: oklch(0.22 0.025 265);
+  --muted-foreground: oklch(0.68 0.03 265);
+
+  --accent: oklch(0.62 0.21 300);
+  --accent-foreground: oklch(0.97 0.01 260);
+
+  --destructive: oklch(0.62 0.24 27);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.18 250);
+
+  --electric: oklch(0.72 0.17 245);
+  --violet: oklch(0.62 0.21 300);
+
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Form inputs */
+.form-input {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--secondary) 45%, transparent);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+.form-input::placeholder {
+  color: var(--muted-foreground);
+}
+.form-input:focus {
+  border-color: color-mix(in oklch, var(--electric) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--electric) 22%, transparent);
+  background: color-mix(in oklch, var(--secondary) 65%, transparent);
+}
+
+/* Glass surface */
+.glass {
+  background: color-mix(in oklch, var(--card) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklch, white 8%, transparent);
+}
+
+.glass-strong {
+  background: color-mix(in oklch, var(--card) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid color-mix(in oklch, white 10%, transparent);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--electric),
+    var(--violet) 60%,
+    var(--electric)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Aurora movement */
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(1.1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.25) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(-8%, -4%, 0) scale(1.1) rotate(0deg);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1.2) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-6%, -6%, 0) scale(1.05) rotate(-10deg);
+  }
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.2) rotate(0deg);
+  }
+}
+
+.aurora-a {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+.aurora-b {
+  animation: aurora-drift-2 22s ease-in-out infinite;
+}
+
+/* Shimmer for animated gradient text/buttons */
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+.animate-shimmer {
+  animation: shimmer 4s linear infinite;
+}
+
+/* Floating */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+/* Particle rise */
+@keyframes particle-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(var(--drift, 0));
+    opacity: 0;
+  }
+}
+
+/* Spinner for loader */
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-a,
+  .aurora-b,
+  .animate-shimmer,
+  .animate-float,
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide native cursor on devices with fine pointer for custom cursor */
+@media (pointer: fine) {
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
